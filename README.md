@@ -205,10 +205,29 @@ are with `category`, then replace the leftover `categorys` by searching for it.
 
 ### Add another feature
 
-1. Copy `src/modules/users` to a new folder and rename it as above.
-2. Create its service in `src/container.ts`.
-3. Give it a URL in `src/app.ts`.
-4. Add the service to `tests/support/test-app.ts`, and copy the tests.
+This keeps `users` and adds `products` as a copy of it. Copy the folders:
+
+```bash
+cp -r src/modules/users src/modules/products && cp -r tests/modules/users tests/modules/products
+```
+
+Rename the copied files:
+
+```bash
+for file in {src,tests}/modules/products/user.*; do mv "$file" "$(dirname "$file")/product.${file#*/user.}"; done
+```
+
+Rename everything inside the copies only:
+
+```bash
+find src/modules/products tests/modules/products -type f -exec perl -pi -e 's/USER/PRODUCT/g; s/User/Product/g; s/user/product/g' {} +
+```
+
+Then connect it, next to the matching lines for users:
+
+1. Create the service in `src/container.ts` and add it to the `Container` interface.
+2. Give it a URL in `src/app.ts`.
+3. Add the service to `tests/support/test-app.ts`.
 
 ### Remove the example
 
